@@ -581,8 +581,8 @@ export default function App() {
       />
 
       {/* Sticky Luxury Header */}
-      <header className="sticky top-0 z-40 bg-[#FAF6F0]/90 backdrop-blur-md border-b border-[#C5A26B]/30 no-print">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-18 flex items-center justify-between gap-3">
+      <header className="sticky top-0 z-40 bg-[#FAF6F0]/92 backdrop-blur-md border-b border-[#C5A26B]/30 no-print">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 md:h-18 flex items-center justify-between gap-2 sm:gap-3">
           {/* Brand */}
           <button
             onClick={() => {
@@ -590,14 +590,14 @@ export default function App() {
               setActiveView('menu');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="flex items-center gap-2.5 text-left group shrink-0"
+            className="flex items-center gap-1.5 sm:gap-2.5 text-left group shrink-0 min-w-0"
           >
-            <BrandMark className="w-9 h-9 transition-transform duration-300 group-hover:scale-105" />
-            <div className="leading-none">
-              <p className="font-serif text-xl sm:text-2xl font-bold tracking-wider gold-gradient-text uppercase">
+            <BrandMark className="w-7 h-7 sm:w-9 sm:h-9 transition-transform duration-300 group-hover:scale-105 shrink-0" />
+            <div className="leading-none truncate">
+              <p className="font-serif text-lg sm:text-2xl font-bold tracking-wider gold-gradient-text uppercase">
                 {cafeInfo.name.split(' ')[0]}
               </p>
-              <p className="text-[9px] uppercase tracking-[0.26em] text-[#8C6A3D] font-semibold mt-0.5 hidden sm:block">
+              <p className="text-[8px] sm:text-[9px] uppercase tracking-[0.22em] sm:tracking-[0.26em] text-[#8C6A3D] font-semibold mt-0.5 hidden sm:block">
                 Café & Restaurant
               </p>
             </div>
@@ -726,22 +726,22 @@ export default function App() {
           <>
             {/* Editorial Luxury Hero Section */}
             <section className="hero-section relative overflow-hidden border-b border-[#C5A26B]/30">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-12 sm:pt-12 sm:pb-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-10 sm:pt-12 sm:pb-14 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
                 {/* Left Copy */}
-                <div className="lg:col-span-6 space-y-5 text-center lg:text-left">
-                  <div className="hero-stagger inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#C5A26B]/18 border border-[#C5A26B]/45 text-[11px] uppercase tracking-[0.2em] font-semibold text-[#5B4327]">
-                    <QrCode className="w-3.5 h-3.5 text-[#8C6A3D]" />
+                <div className="lg:col-span-6 space-y-4 sm:space-y-5 text-center lg:text-left">
+                  <div className="hero-stagger inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#C5A26B]/18 border border-[#C5A26B]/45 text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.2em] font-semibold text-[#5B4327]">
+                    <QrCode className="w-3.5 h-3.5 text-[#8C6A3D] shrink-0" />
                     {isTableFromQr
                       ? `Table ${tableNumber} Auto-filled via QR`
                       : `Table Ordering · ${tableNumber} Selected`}
                   </div>
 
                   <div className="hero-stagger flex flex-col items-center lg:items-start">
-                    <BrandMark className="w-14 h-14 mb-2 animate-float-slow" />
-                    <h1 className="font-serif text-5xl sm:text-6xl xl:text-7xl font-bold tracking-[0.06em] uppercase leading-[0.95] gold-gradient-text">
+                    <BrandMark className="w-11 h-11 sm:w-14 sm:h-14 mb-1.5 sm:mb-2 animate-float-slow" />
+                    <h1 className="font-serif text-4xl min-[400px]:text-5xl sm:text-6xl xl:text-7xl font-bold tracking-[0.04em] sm:tracking-[0.06em] uppercase leading-[0.95] gold-gradient-text">
                       {cafeInfo.name.split('&')[0].trim()}
                     </h1>
-                    <p className="mt-2 text-xs sm:text-sm uppercase tracking-[0.38em] text-[#5B4327] font-medium">
+                    <p className="mt-2 text-[10px] sm:text-sm uppercase tracking-[0.26em] sm:tracking-[0.38em] text-[#5B4327] font-medium">
                       — Café & Restaurant —
                     </p>
                   </div>
@@ -846,7 +846,7 @@ export default function App() {
               </div>
 
               {/* Category Chips */}
-              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-8">
+              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6 sm:mb-8 -mx-4 px-4 sm:mx-0 sm:px-0">
                 <button
                   onClick={() => setSelectedCategory('All')}
                   className={`whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold border transition ${
@@ -912,11 +912,11 @@ export default function App() {
                         )}
                       </div>
 
-                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-8">
                         {group.categories.map(([catName, items]) => (
                           <div
                             key={catName}
-                            className="paper-surface gold-frame rounded-3xl p-5 sm:p-7 space-y-5"
+                            className="paper-surface gold-frame rounded-2xl sm:rounded-3xl p-4 sm:p-7 space-y-4 sm:space-y-5"
                           >
                             <div className="flex items-center justify-between gap-3 border-b border-[#C5A26B]/30 pb-3">
                               <h4 className="font-serif text-2xl sm:text-3xl font-semibold text-[#5B4327]">
@@ -1094,7 +1094,7 @@ export default function App() {
             Phir milenge, dubara zaroor aana.
           </p>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 pt-6 border-t border-[#C5A26B]/40 text-xs text-[#5B4327]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-5 pt-6 border-t border-[#C5A26B]/40 text-xs text-[#5B4327]">
             <div className="space-y-1">
               <p className="uppercase tracking-[0.2em] text-[#8C6A3D] font-semibold text-[10px]">
                 Visit Us
@@ -1153,10 +1153,10 @@ export default function App() {
 
       {/* Floating Customer Cart Bar */}
       {cartCount > 0 && !isCartOpen && activeView === 'menu' && !isViewingProtected && (
-        <div className="fixed bottom-4 left-4 right-4 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:min-w-[420px] z-40 no-print">
+        <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-3 right-3 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:min-w-[420px] z-40 no-print">
           <button
             onClick={() => setIsCartOpen(true)}
-            className="w-full btn-whatsapp rounded-full px-5 py-3.5 flex items-center justify-between gap-4 shadow-2xl"
+            className="w-full btn-whatsapp rounded-full px-4 sm:px-5 py-3 sm:py-3.5 flex items-center justify-between gap-3 sm:gap-4 shadow-2xl"
           >
             <div className="flex items-center gap-3 text-left">
               <span className="bg-white/20 px-2.5 py-1 rounded-full text-xs font-bold">

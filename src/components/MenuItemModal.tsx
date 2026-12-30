@@ -59,7 +59,7 @@ export const MenuItemModal: React.FC<MenuItemModalProps> = ({ item, currency, on
       onClick={onClose}
     >
       <div
-        className="w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl bg-[#FAF6F0] border border-[#C5A26B]/50 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
+        className="w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl bg-[#FAF6F0] border border-[#C5A26B]/50 shadow-2xl overflow-hidden max-h-[90dvh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="p-5 sm:p-6 border-b border-[#C5A26B]/30 flex items-start justify-between gap-4 bg-[#F4EDE1]/70">
@@ -97,7 +97,7 @@ export const MenuItemModal: React.FC<MenuItemModalProps> = ({ item, currency, on
               <p className="text-xs uppercase tracking-[0.16em] text-[#8C6A3D] font-semibold mb-3">
                 Select Size
               </p>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5 sm:gap-3">
                 {item.variants.map((variant, idx) => {
                   const active = selectedVariantIdx === idx;
                   return (
@@ -188,7 +188,7 @@ export const MenuItemModal: React.FC<MenuItemModalProps> = ({ item, currency, on
           )}
         </div>
 
-        <div className="p-4 sm:p-5 border-t border-[#C5A26B]/30 bg-[#F4EDE1]/85 flex items-center gap-3">
+        <div className="p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-5 border-t border-[#C5A26B]/30 bg-[#F4EDE1]/85 flex items-center gap-2.5 sm:gap-3 shrink-0">
           <div className="flex items-center gap-2 bg-white border border-[#C5A26B]/45 rounded-full px-2 py-1.5">
             <button
               onClick={() => setQty((q) => Math.max(1, q - 1))}

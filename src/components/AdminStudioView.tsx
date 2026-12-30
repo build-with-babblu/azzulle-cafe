@@ -234,10 +234,10 @@ export const AdminStudioView: React.FC<AdminStudioViewProps> = ({
       )}
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-2 bg-[#EAE0D0]/65 p-1.5 rounded-full w-fit border border-[#C5A26B]/35">
+      <div className="flex flex-nowrap overflow-x-auto no-scrollbar gap-1.5 sm:gap-2 bg-[#EAE0D0]/65 p-1.5 rounded-full w-full sm:w-fit border border-[#C5A26B]/35">
         <button
           onClick={() => setTab('menu')}
-          className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition ${
+          className={`whitespace-nowrap px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 sm:gap-2 transition shrink-0 ${
             tab === 'menu' ? 'bg-[#5B4327] text-[#FAF6F0] shadow-md' : 'text-[#5B4327] hover:bg-white/60'
           }`}
         >
@@ -245,7 +245,7 @@ export const AdminStudioView: React.FC<AdminStudioViewProps> = ({
         </button>
         <button
           onClick={() => setTab('cafe')}
-          className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition ${
+          className={`whitespace-nowrap px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 sm:gap-2 transition shrink-0 ${
             tab === 'cafe' ? 'bg-[#5B4327] text-[#FAF6F0] shadow-md' : 'text-[#5B4327] hover:bg-white/60'
           }`}
         >
@@ -253,7 +253,7 @@ export const AdminStudioView: React.FC<AdminStudioViewProps> = ({
         </button>
         <button
           onClick={() => setTab('orders')}
-          className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition ${
+          className={`whitespace-nowrap px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 sm:gap-2 transition shrink-0 ${
             tab === 'orders' ? 'bg-[#5B4327] text-[#FAF6F0] shadow-md' : 'text-[#5B4327] hover:bg-white/60'
           }`}
         >
@@ -395,7 +395,7 @@ export const AdminStudioView: React.FC<AdminStudioViewProps> = ({
               {filteredMenu.map((item) => (
                 <div
                   key={item.id}
-                  className={`paper-surface rounded-2xl p-3.5 border border-[#C5A26B]/30 flex items-center justify-between gap-3 ${
+                  className={`paper-surface rounded-2xl p-3.5 border border-[#C5A26B]/30 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 sm:gap-3 ${
                     !item.isAvailable ? 'opacity-60' : ''
                   }`}
                 >

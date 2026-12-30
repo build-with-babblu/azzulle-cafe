@@ -137,7 +137,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md bg-[#FAF6F0] h-full shadow-2xl border-l border-[#C5A26B]/50 flex flex-col"
+        className="w-full max-w-md bg-[#FAF6F0] h-[100dvh] shadow-2xl border-l border-[#C5A26B]/50 flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -374,7 +374,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
         {/* Footer CTA */}
         {cart.length > 0 && (
-          <div className="p-4 border-t border-[#C5A26B]/30 bg-[#FAF6F0] space-y-2.5">
+          <div className="p-4 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-[#C5A26B]/30 bg-[#FAF6F0] space-y-2.5 shrink-0">
             <button
               onClick={handleWhatsAppCheckout}
               className="w-full btn-whatsapp rounded-full py-3.5 px-5 text-sm font-semibold flex items-center justify-center gap-2.5"

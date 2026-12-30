@@ -130,18 +130,18 @@ export const ParkingView: React.FC<ParkingViewProps> = ({
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-3 gap-3 sm:gap-5 max-w-2xl mx-auto reveal-up">
-        <div className="paper-surface rounded-2xl p-4 text-center border border-[#C5A26B]/35">
-          <p className="font-serif text-3xl font-bold text-[#5B4327]">{activeCount}</p>
-          <p className="text-[11px] uppercase tracking-[0.14em] text-[#8C6A3D] mt-0.5">Parked Now</p>
+      <div className="grid grid-cols-3 gap-2 sm:gap-5 max-w-2xl mx-auto reveal-up">
+        <div className="paper-surface rounded-2xl p-3 sm:p-4 text-center border border-[#C5A26B]/35">
+          <p className="font-serif text-2xl sm:text-3xl font-bold text-[#5B4327]">{activeCount}</p>
+          <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.14em] text-[#8C6A3D] mt-0.5">Parked</p>
         </div>
-        <div className="paper-surface rounded-2xl p-4 text-center border border-[#C5A26B]/35">
-          <p className="font-serif text-3xl font-bold text-amber-700">{requestedCount}</p>
-          <p className="text-[11px] uppercase tracking-[0.14em] text-[#8C6A3D] mt-0.5">Requested</p>
+        <div className="paper-surface rounded-2xl p-3 sm:p-4 text-center border border-[#C5A26B]/35">
+          <p className="font-serif text-2xl sm:text-3xl font-bold text-amber-700">{requestedCount}</p>
+          <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.14em] text-[#8C6A3D] mt-0.5">Requested</p>
         </div>
-        <div className="paper-surface rounded-2xl p-4 text-center border border-[#C5A26B]/35">
-          <p className="font-serif text-3xl font-bold text-[#167A4B]">{records.length}</p>
-          <p className="text-[11px] uppercase tracking-[0.14em] text-[#8C6A3D] mt-0.5">Total Logs</p>
+        <div className="paper-surface rounded-2xl p-3 sm:p-4 text-center border border-[#C5A26B]/35">
+          <p className="font-serif text-2xl sm:text-3xl font-bold text-[#167A4B]">{records.length}</p>
+          <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.14em] text-[#8C6A3D] mt-0.5">Total Logs</p>
         </div>
       </div>
 
