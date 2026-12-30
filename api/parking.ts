@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getSql, mapParkingRow } from './_lib/db';
-import { requireOwner } from './_lib/auth';
+import { getSql, mapParkingRow } from './_lib/db.js';
+import { requireOwner } from './_lib/auth.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!requireOwner(req, res)) return;
