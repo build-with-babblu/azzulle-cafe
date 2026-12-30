@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-cream: #F4EDE1;
+  --color-parchment: #EAE0D0;
+  --color-ivory: #FAF6F0;
+  --color-gold: #C5A26B;
+  --color-bronze: #8C6A3D;
+  --color-espresso: #5B4327;
+  --color-ink: #2A1E12;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #F4EDE1;
+    color: #2A1E12;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(197, 162, 107, 0.14) 0%, transparent 40%),
+      radial-gradient(circle at 88% 24%, rgba(140, 106, 61, 0.09) 0%, transparent 45%),
+      radial-gradient(circle at 50% 90%, rgba(197, 162, 107, 0.12) 0%, transparent 50%);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Subtle luxury paper grain texture */
+.paper-surface {
+  background-color: #FAF6F0;
+  background-image: linear-gradient(180deg, rgba(255,255,255,0.65) 0%, rgba(234,224,208,0.28) 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.85) inset,
+    0 16px 40px -24px rgba(42, 30, 18, 0.22);
+}
+
+.gold-frame {
+  border: 1px solid rgba(197, 162, 107, 0.55);
+  position: relative;
+}
+
+.gold-frame::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(197, 162, 107, 0.28);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #4A351D 0%, #8C6A3D 45%, #B89154 75%, #4A351D 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-luxury {
+  background: linear-gradient(135deg, #3A2A18 0%, #5B4327 55%, #735431 100%);
+  color: #FAF6F0;
+  box-shadow: 0 10px 24px -10px rgba(42, 30, 18, 0.55);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-luxury:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px -12px rgba(42, 30, 18, 0.65);
+  filter: brightness(1.06);
+}
+
+.btn-luxury:active {
+  transform: translateY(0px) scale(0.985);
+}
+
+.btn-whatsapp {
+  background: linear-gradient(135deg, #167A4B 0%, #1F9D60 60%, #25B36E 100%);
+  color: #FFFFFF;
+  box-shadow: 0 12px 26px -10px rgba(22, 122, 75, 0.55);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-whatsapp:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -12px rgba(22, 122, 75, 0.65);
+  filter: brightness(1.05);
+}
+
+/* Custom subtle scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(1.5deg); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+  }
+}
