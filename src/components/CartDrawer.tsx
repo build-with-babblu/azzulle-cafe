@@ -113,6 +113,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
     onPlaceOrder(fullOrder);
     setLastOrder(fullOrder);
+    onClearCart();
+    setCustomerName('');
+    setCustomerPhone('');
+    setNotes('');
+    setShowBillPreview(false);
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   };
 
@@ -185,36 +190,41 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
           {/* Last Order Confirmation */}
           {lastOrder && (
-            <div className="rounded-2xl bg-[#167A4B]/10 border border-[#167A4B]/35 p-4 space-y-2.5">
+            <div className="rounded-2xl bg-[#167A4B]/10 border border-[#167A4B]/35 p-5 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#167A4B]">
                   <ChefHat className="w-4 h-4" /> Order Sent · {lastOrder.id}
                 </span>
+                <span className="text-xs font-bold text-[#167A4B]">
+                  {formatMoney(lastOrder.total, cafe.currency)}
+                </span>
+              </div>
+              <p className="text-xs text-[#2A1E12]/80">
+                Your cart has been cleared for a fresh order! WhatsApp opened for <strong>+{cafe.whatsappNumber}</strong>.
+              </p>
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <a
+                  href={lastOrder.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full bg-[#167A4B] text-white hover:brightness-105 transition"
+                >
+                  Re-open WhatsApp Bill <ExternalLink className="w-3.5 h-3.5" />
+                </a>
                 <button
                   onClick={() => {
                     setLastOrder(null);
-                    onClearCart();
+                    onClose();
                   }}
-                  className="text-[11px] underline text-[#5B4327]"
+                  className="text-xs font-semibold px-3.5 py-2 rounded-full border border-[#C5A26B]/60 bg-white text-[#5B4327] hover:bg-[#EAE0D0] transition"
                 >
-                  New Order
+                  Done · Back to Menu
                 </button>
               </div>
-              <p className="text-xs text-[#2A1E12]/80">
-                WhatsApp opened for <strong>+{cafe.whatsappNumber}</strong>. If it didn’t open automatically, tap below:
-              </p>
-              <a
-                href={lastOrder.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#167A4B] hover:underline"
-              >
-                Re-open WhatsApp Bill <ExternalLink className="w-3.5 h-3.5" />
-              </a>
             </div>
           )}
 
-          {cart.length === 0 ? (
+          {cart.length === 0 && !lastOrder ? (
             <div className="py-16 text-center space-y-3">
               <div className="w-16 h-16 mx-auto rounded-full bg-[#EAE0D0] flex items-center justify-center text-[#8C6A3D]">
                 <ReceiptText className="w-7 h-7" />
